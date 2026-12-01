@@ -108,7 +108,9 @@ test("release metadata identifies the repository and CI never uploads raw receip
   const piVersion = "1.5.0";
   assert.equal(pkg.devDependencies["@earendil-works/pi-coding-agent"], piVersion);
   assert.equal(pkg.peerDependencies["@earendil-works/pi-coding-agent"], piVersion);
-  assert.equal(pkg.overrides, undefined);
+  // pi-coding-agent 1.5.0 and pi-mcp pin cross-spawn 7.0.6 exactly. GHSA-ghv9-86vm-4v8m
+  // is fixed in 7.1.2, and no published Pi release ships that version yet.
+  assert.deepEqual(pkg.overrides, { "cross-spawn": "7.1.2" });
   const sdk = JSON.parse(await readFile(new URL("node_modules/@earendil-works/pi-coding-agent/package.json", root), "utf8"));
   assert.equal(sdk.version, piVersion);
   for (const name of ["pi-agent-core", "pi-ai", "pi-codemode", "pi-mcp", "pi-tui"]) {
