@@ -1,18 +1,25 @@
 # Changelog
 
+## 0.1.3 - Pi 1.8.0 peer (2026-12-03)
+
+### Changed
+
+- Pin the optional Pi peer and the locked development dependency to exact `@earendil-works/pi-coding-agent@1.8.0`. That release depends on `cross-spawn@7.1.2` and `minimatch@11.0.9`. Pi 1.7.0 and earlier 1.x releases still depend on `cross-spawn@7.0.6`.
+- This version is not on npm yet. Install it from this source checkout or from a tarball built with `npm pack`. The published `0.1.2` release still requires exact Pi 1.5.0; installing that registry release with Pi 1.8.0 fails with `ERESOLVE`.
+
 ## 0.1.2 - Pi installation and inline ESM fixes (2026-11-08)
 
 ### Fixed
 
 - Allow file-backed benchmark workers to start from inline ESM and stdin entry points by excluding the parent's `--input-type` flag while retaining other execution flags.
-- Use optional Pi SDK 1.8.0, whose companion dependencies are exactly pinned, instead of requiring consumers to copy root overrides for Pi 1.0.4. Pi 1.7.0 and earlier 1.x releases still depend on vulnerable `cross-spawn@7.0.6`. Adapt fixture tool schemas to avoid the removed `pi-ai` Type re-export.
+- Use optional Pi SDK 1.5.0, whose companion dependencies are exactly pinned, instead of requiring consumers to copy root overrides for Pi 1.0.4. Adapt fixture tool schemas to avoid the removed `pi-ai` Type re-export.
 
 ### Added
 
 - Regression tests for equals/separate `--input-type` options, eval/stdin API entry points, registered Pi tools, and worker preload/flag preservation.
 - Packed-consumer checks for optional peers installed without overrides and inline ESM API execution.
 
-The engine fixes originate from commit `c2152e7cb6a6ee485c7f126acdab677e1d6e12d5`. Historical Pi 1.0.4 benchmark artifacts and their source identities are unchanged; current Pi 1.8.0 runs are a different implementation snapshot.
+The engine fixes originate from commit `c2152e7cb6a6ee485c7f126acdab677e1d6e12d5`. Historical Pi 1.0.4 benchmark artifacts and their source identities are unchanged; current Pi 1.5.0 runs are a different implementation snapshot.
 
 ## 0.1.1 - Optional engine package resolution (2026-10-23)
 

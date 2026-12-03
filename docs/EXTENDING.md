@@ -1,6 +1,6 @@
 # Standalone use and foreign-language integrations
 
-The host requires Node 22.19+. Pi/OpenCode and the target interpreter are not bundled runtime requirements of the generic core. Install your own interpreter or trusted backend separately. Install `pi-codemode-bench@0.1.2` from npm or use a locally produced tarball. The historical 0.1.1 release lacks the inline ESM and Pi installation fixes and needs [legacy overrides for Pi](PI_TOOL_TARGETS.md#legacy-011-consumers).
+The host requires Node 22.19+. Pi/OpenCode and the target interpreter are not bundled runtime requirements of the generic core. Install your own interpreter or trusted backend separately. Install the published `pi-codemode-bench@0.1.2` from npm, or install the unpublished 0.1.3 candidate from a locally produced tarball. The historical 0.1.1 release lacks the inline ESM and Pi installation fixes and needs [legacy overrides for Pi](PI_TOOL_TARGETS.md#legacy-011-consumers).
 
 ## Consume from another project
 
@@ -8,10 +8,12 @@ In the consumer project:
 
 ```sh
 npm install pi-codemode-bench@0.1.2
+# Published 0.1.2 optional Pi binding. Pi 1.8.0 does not resolve with this release:
+# npm install @earendil-works/pi-coding-agent@1.5.0
 # Or create a tarball from the source checkout with npm pack --ignore-scripts,
 # then install its actual path in the consumer project:
-# npm install /path/to/pi-codemode-bench-0.1.2.tgz
-# Optional Pi binding, no consumer overrides needed:
+# npm install /path/to/pi-codemode-bench-0.1.3.tgz
+# Unpublished 0.1.3 optional Pi binding, no consumer overrides needed:
 # npm install @earendil-works/pi-coding-agent@1.8.0
 npx --no-install codemode-bench --config=./targets.json --sets=all --check
 npx --no-install codemode-bench --config=./targets.json --sets=short
