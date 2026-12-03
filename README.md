@@ -42,10 +42,10 @@ npm install @opencode/codemode@2.1.0 effect@4.0.1
 
 ```sh
 # --engines=pi
-npm install @earendil-works/pi-coding-agent@1.5.0
+npm install @earendil-works/pi-coding-agent@1.8.0
 ```
 
-Pi 1.5.0 pins its companion packages to compatible exact versions, so the
+Pi 1.8.0 pins its companion packages to compatible exact versions, so the
 0.1.2 release needs **no consumer `overrides`**. These peers remain optional.
 From a source checkout, `npm run test:pack` checks a locally packed candidate:
 consumer types, the Node engine, optional engines installed without overrides,
@@ -276,7 +276,7 @@ The five unsupported `codemode_o` cells remain visible: two 128-call cases excee
 [All 76 cases](benchmarks/results/pi-comparison.release.json.md) · [Public JSON with every timing sample and source hashes](benchmarks/results/pi-comparison.release.json)
 <!-- comparison:end -->
 
-For the exact release baseline, use benchmark source commit `484627b84d81873d487a116f20fd08da0f761439` and sibling extension revision `53b9dd937ad53cd3558b086ab21e812780524d5a` in clean checkouts with their locked dependencies installed. At that source revision the config uses Pi SDK 1.0.4, not the globally installed Pi CLI. The current release uses Pi 1.5.0 and must not be treated as reproducing those historical timings. Newer extension revisions have different routing policies and are not interchangeable with this snapshot.
+For the exact release baseline, use benchmark source commit `484627b84d81873d487a116f20fd08da0f761439` and sibling extension revision `53b9dd937ad53cd3558b086ab21e812780524d5a` in clean checkouts with their locked dependencies installed. At that source revision the config uses Pi SDK 1.0.4, not the globally installed Pi CLI. The current release uses Pi 1.8.0 and must not be treated as reproducing those historical timings. Newer extension revisions have different routing policies and are not interchangeable with this snapshot.
 
 ```sh
 # In separate trusted checkouts; do not reset a dirty working tree.
