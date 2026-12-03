@@ -105,7 +105,7 @@ test("release metadata identifies the repository and CI never uploads raw receip
   }
   const changelog = await readFile(new URL("CHANGELOG.md", root), "utf8");
   assert.ok(changelog.includes(`## ${pkg.version} - `));
-  const piVersion = "1.5.0";
+  const piVersion = "1.8.0";
   assert.equal(pkg.devDependencies["@earendil-works/pi-coding-agent"], piVersion);
   assert.equal(pkg.peerDependencies["@earendil-works/pi-coding-agent"], piVersion);
   assert.equal(pkg.overrides, undefined);
