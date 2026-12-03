@@ -59,11 +59,15 @@ npm install @earendil-works/pi-coding-agent@1.8.0
 
 Pi 1.8.0 likewise needs no consumer overrides. Pi 1.7.0 and earlier 1.x
 releases still depend on `cross-spawn@7.0.6`.
-From a source checkout, `npm run test:pack` checks a locally packed candidate:
+
+From a source checkout, `npm run test:pack` packs this 0.1.3 candidate and
+installs the peers declared by that tarball, including Pi 1.8.0. It checks
 consumer types, the Node engine, optional engines installed without overrides,
 inline ESM API calls, and missing-peer diagnostics. `npm run test:pack -- 0.1.1`
-separately checks the historical registry release with its legacy overrides.
-`npm run test:pack -- 0.1.2` checks the published release, including inline ESM.
+checks the historical registry release with its legacy overrides.
+`npm run test:pack -- 0.1.2` checks the published release and installs the Pi
+1.5.0 peer declared by that release. The script reads peer pins from the
+package it installed, so it does not pair registry 0.1.2 with Pi 1.8.0.
 
 ### Option A: run from source
 

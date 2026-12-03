@@ -40,6 +40,9 @@ try {
     if (!peers) {
       installed = JSON.parse(await readFile(join(app, "node_modules", pkg.name, "package.json"), "utf8"));
       assert.equal(installed.version, version ?? pkg.version);
+      const piPin = installed.peerDependencies["@earendil-works/pi-coding-agent"];
+      if (version === "0.1.2") assert.equal(piPin, "1.5.0");
+      else if (version === undefined) assert.equal(piPin, "1.8.0");
       await writeFile(join(app, "consumer.mts"), `
 import { runBenchmark } from ${JSON.stringify(pkg.name)};
 import type { BenchmarkReceipt, CoverageReport, ToolClient } from ${JSON.stringify(pkg.name)};
