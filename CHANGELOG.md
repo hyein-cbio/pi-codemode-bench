@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3 - Runtime dependency updates (unreleased)
+## 0.2.0 - Runtime dependency updates (unreleased)
 
 ### Changed
 
