@@ -4,6 +4,8 @@ An **implementation-neutral benchmark for the latency and correctness of codemod
 
 The shared corpus contains **76 cases across 10 suites**, independent output and tool-call checks, and cold/warmup/warm reports. [Project provenance](docs/PROVENANCE.md)
 
+[**Registered-tool results: OpenCode CodeMode 2.1.0 vs 2.6.1**](#opencode-codemode-210-vs-261) · The one-million-iteration arithmetic case fell from **2.13 seconds to 29.6 milliseconds**. A case with a 100 ms fixture delay barely changed.
+
 ## Architecture
 
 ```text
@@ -266,6 +268,42 @@ Pi tool targets dispatch actual registered tools in isolated Pi sessions. Their 
 ## Example: native Pi `codemode` vs. `codemode_o`
 
 This is **one optional implementation comparison**, not the purpose or default configuration of the benchmark. Here, “native Pi” means Pi's built-in QuickJS `codemode`, not a native-code VM or the separate Luau project. `codemode_o` is the actual tool registered by `pi-opencode-mode`, not a direct `@opencode/codemode` runtime alias.
+
+### OpenCode CodeMode 2.1.0 vs 2.6.1
+
+**`codemode_o` had a lower warm median in all 66 matched cases** in the December run. The largest differences were in computation. The million-iteration arithmetic case ran **72× faster**, while the workload with a 100 ms fixture wait finished only about 1 ms sooner.
+
+These are **registered-tool measurements**, not standalone interpreter timings. Each number is the median of 20 warm calls in milliseconds. The last column divides the October median by the December median **before rounding**. A ratio above 1 means the December run was faster.
+
+| Workload | 2.1.0 · Oct 23 (ms) | 2.6.1 · Dec 17 (ms) | Oct / Dec |
+|---|---:|---:|---:|
+| `even-squares-20000` | 66.376 | 0.893 | **74.30×** |
+| `arithmetic-1000000` | 2,131.157 | 29.572 | **72.07×** |
+| `arithmetic-100000` | 211.648 | 3.157 | **67.04×** |
+| `matrix-32` | 113.287 | 2.005 | **56.50×** |
+| `json-strings-48k-x4` | 8.834 | 0.893 | **9.89×** |
+| `json-records-8k-x1` | 3.984 | 0.773 | **5.15×** |
+| `cursor-pagination` | 1.252 | 0.768 | 1.63× |
+| `read-reduce` | 0.738 | 0.521 | 1.42× |
+| `fan-in-dag-64` | 13.023 | 11.427 | 1.14× |
+| `retry-waves` | 8.857 | 8.585 | 1.03× |
+| `diagnostics-8-wait-100` | 103.295 | 102.381 | 1.01× |
+
+**The arithmetic comparison with Pi reversed.** On `arithmetic-100000`, Pi had the lower median in October (15.961 vs 211.648 ms). In December, `codemode_o` had the lower median (3.157 vs 15.191 ms). Across the December run, `codemode_o` had lower medians and p95s on all **70** cases eligible for timing on both tools. Pi validated **76/76** cases and the extension **71/76**: three cases exceeded declared source or call budgets, and two required undeclared capabilities. Expected errors count toward validation, not timing wins.
+
+**Why 66 cases rather than 70?** The 70 compare two tools in December. The 66 compare `codemode_o` across dates. We matched by case name, required timing eligibility in both runs, and checked identical source hashes, fixture hashes and expected-output hashes. Four probes changed source (`string-length-1000` and the three `source-*` cases); six others were not timing-eligible on both dates. The table shows selected examples, not a weighted average.
+
+| Measurement | [October 23, 2026 · samples and hashes](benchmarks/results/pi-comparison.release.json) | [December 17, 2026 · samples and hashes](benchmarks/results/pi-comparison.2026-12-17.json) |
+|---|---|---|
+| OpenCode CodeMode | 2.1.0 | 2.6.1 |
+| Pi SDK / Node.js | 1.0.4 / 26.12.1 | 1.10.0 / 26.15.0 |
+| `pi-opencode-mode` | 0.0.1 · `53b9dd9` | 0.2.4 · [`f95eecc`](https://github.com/hyein-cbio/pi-opencode-mode/commit/f95eecc3b6347b2d6dc12523fd052b32e29e4e14) |
+| Benchmark revision | `484627b` | [`60c5da5`](https://github.com/hyein-cbio/pi-codemode-bench/commit/60c5da5f09258617d0b60f7d457ca5f096185d55) (measured as 0.1.3) |
+| Executions / invalid | 3,675 / 0 | 3,675 / 0 |
+
+Both runs used an Apple M5 Pro, one first invocation, four warmups and 20 warm samples per eligible cell. The clock covers root tool execution, not session setup or model generation. **This comparison does not isolate the effect of upgrading CodeMode.** The SDK, extension, Node.js and host load also varied. CodeMode 2.6.1 lists `psychoscript` 0.20.0 as a dependency where 2.1.0 did not, but these measurements cannot identify which change caused the difference. Small gaps in particular may reflect run-to-run noise.
+
+### Historical baseline: October 2026
 
 <!-- comparison:start -->
 Measured on **2026-10-23**, Apple M5 Pro / macOS arm64 / Node **26.12.1**. Both registered tools used Pi SDK **1.0.4**; `codemode_o` came from `pi-opencode-mode` **0.0.1**, pinned at revision `53b9dd9`, with OpenCode CodeMode **2.1.0**.
