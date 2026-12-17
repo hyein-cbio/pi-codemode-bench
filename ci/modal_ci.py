@@ -16,8 +16,8 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = "/workspace"
-NODE_VERSION = "22.23.4"
-NODE_SHA256 = "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce"
+NODE_VERSION = "26.15.0"
+NODE_SHA256 = "8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6"
 SUMMARY = "/tmp/ci-summary.md"
 BOOTSTRAP = """
 set -euo pipefail

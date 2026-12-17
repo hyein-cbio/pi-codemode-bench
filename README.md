@@ -22,7 +22,9 @@ No execution target is selected automatically. A missing or failed tool never si
 
 ## Installation
 
-Requires **Node 22.19 or later**. The published npm release is **0.1.2**:
+The core requires **Node 22.19 or later**. For the 0.2.0 OpenCode adapter or the full test suite, use **Node 24 or later**: `psychoscript@0.20.0` requires native `Float16Array` support. Both CI environments use Node 26.15.0.
+
+The published npm release is **0.1.2**:
 
 ```sh
 npm install pi-codemode-bench@0.1.2

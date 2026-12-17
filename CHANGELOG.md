@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.0 - Runtime dependency updates (unreleased)
+## Unreleased
+
+- Pin Ubuntu and macOS CI to Node.js 26.15.0. The OpenCode adapter requires Node.js 24 or later; the core minimum remains 22.19.0.
+
+## 0.2.0 - Runtime dependency updates (GitHub release, 2026-12-17)
 
 ### Changed
 

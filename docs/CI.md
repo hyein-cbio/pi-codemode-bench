@@ -1,7 +1,9 @@
 # Continuous integration
 
-The repository has one JavaScript/TypeScript npm project. Node.js 22.23.4 is
-used by both CI execution environments; the package supports Node >=22.19.0.
+The repository has one JavaScript/TypeScript npm project. Both CI environments use
+Node.js 26.15.0, matching the December 2026 measurements. The core requires
+Node >=22.19.0, but the full suite exercises OpenCode CodeMode 2.6.1, whose
+psychoscript 0.20.0 dependency requires Node >=24 for native Float16Array support.
 The Python files under `ci/` are CI infrastructure, not a separate product.
 There is no build script or general lint script. The repository language gate
 is `npm run check:language`. No database or product API key is needed.
