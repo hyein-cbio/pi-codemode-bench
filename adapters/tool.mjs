@@ -19,7 +19,7 @@ export async function openTool(target) {
     if (extensionHashes[target.adapter] !== sourceHash) throw new Error("Tool adapter changed during initialization");
     return {
       name: target.id, kind: "tool", toolName: target.tool, target,
-      language: target.language, capabilities: target.capabilities, maxToolCalls: target.maxToolCalls,
+      language: target.language, capabilities: target.capabilities, maxToolCalls: target.maxToolCalls, maxSourceBytes: target.maxSourceBytes,
       version: client.version ?? null, implementationHash: sourceHash,
       extensionHashes,
       lifecycle: client.lifecycle ?? "Client reused per worker; per-call lifecycle is adapter-defined",

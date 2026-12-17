@@ -46,6 +46,7 @@ test("strict target schema rejects ambiguous dispatch and implicit installation"
     d => d.targets[0].extensions = ["https://example.com/extension.js"],
     d => d.targets[0].input.program = "override",
     d => d.targets[0].maxToolCalls = 0,
+    d => d.targets[0].maxSourceBytes = -1,
     d => d.targets[0].capabilities = ["tools", "tools"],
     d => d.targets[0].kind = "fallback",
   ]) {
@@ -171,7 +172,7 @@ test("optional installed pi-opencode-mode is a real tool, not the raw-runtime co
   const engine = new Engine({ target });
   try {
     await engine.start();
-    for (const name of ["even-squares-10", "read-reduce", "retry-waves", "fan-in-dag-64"]) {
+    for (const name of ["even-squares-10", "read-reduce", "retry-waves", "fan-in-dag-64", "string-length-1000", "source-4096", "json-depth-40"]) {
       const item = buildCases().find(c => c.name === name);
       const result = await engine.run(item, item.code);
       assert.equal(result.valid, true, name + JSON.stringify(result));

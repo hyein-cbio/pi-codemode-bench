@@ -37,13 +37,13 @@ export type ToolClientFactory = (context: ClientFactoryOptions) => ToolClient | 
 export type RuntimeAdapterFactory = (context: RuntimeFactoryOptions) => RuntimeAdapter | Promise<RuntimeAdapter>;
 export interface ToolTarget {
   id?: string; kind: "tool"; tool: string; adapter: string; language?: string; capabilities?: string[];
-  inputKey?: string; input?: { [key: string]: Json }; options?: { [key: string]: Json }; maxToolCalls?: number;
+  inputKey?: string; input?: { [key: string]: Json }; options?: { [key: string]: Json }; maxToolCalls?: number; maxSourceBytes?: number;
 }
 export type RuntimeTarget = { id?: string; kind: "runtime"; engine: "pi" | "opencode" | "node" }
   | { id: string; kind: "runtime"; adapter: string; options?: { [key: string]: Json } };
 export interface PiToolTarget {
   id?: string; kind: "pi-tool"; tool: string; extensions?: string[]; sdk?: string; language?: string;
-  capabilities?: string[]; inputKey?: string; input?: { [key: string]: Json }; maxToolCalls?: number;
+  capabilities?: string[]; inputKey?: string; input?: { [key: string]: Json }; maxToolCalls?: number; maxSourceBytes?: number;
   resultFormat?: "json-text" | "pi-codemode" | "structured"; sourceOptions?: boolean;
 }
 export interface BenchmarkConfig { version: 1; targets: (ToolTarget | RuntimeTarget | PiToolTarget)[]; sources?: string[] }
@@ -52,9 +52,10 @@ export interface BenchmarkCase {
   expectedOutcome: "success" | "error"; expected?: Json; errorPattern?: string;
   requires: string[]; plan: FixtureCall[]; timeoutMs: number; tags: string[];
 }
+export type CoverageKind = "policy-rejected" | "unsupported";
 export interface CoverageReport {
   mode: "check"; ok: boolean;
-  targets: { id: string; language: string; eligible: number; unsupported: { case: string; reason: string }[] }[];
+  targets: { id: string; language: string; eligible: number; unsupported: { case: string; reason: string; coverageKind: CoverageKind }[] }[];
 }
 export interface FixtureTrace {
   name: string; args: Json; planIndex: number; status: "pending" | "denied" | "cancelled" | "ok" | "error";
@@ -62,7 +63,7 @@ export interface FixtureTrace {
 }
 export interface EngineMetadata {
   name: string; kind: string; language: string; capabilities: string[]; version: string | null;
-  toolName: string | null; lifecycle: string; clock: string; maxToolCalls: number | null;
+  toolName: string | null; lifecycle: string; clock: string; maxToolCalls: number | null; maxSourceBytes: number | null;
   extensionHashes?: Record<string, string>;
   extensionSources?: Record<string, {
     revision: string | null; status: string | null; packageSha256: string | null; lockSha256: string | null;
@@ -71,11 +72,11 @@ export interface EngineMetadata {
 export interface BenchmarkRow {
   case: string; engine: string; phase: "cold" | "warmup" | "warm" | "eligibility";
   status: "success" | "invalid" | "expected-error" | "unsupported"; valid: boolean; ms: number | null;
-  reasons?: string[]; reason?: string; trace?: FixtureTrace[]; peak?: number | null; value?: Json;
+  reasons?: string[]; reason?: string; coverageKind?: CoverageKind; trace?: FixtureTrace[]; peak?: number | null; value?: Json;
 }
 export interface CellSummary {
   n: number; medianMs: number | null; p95Ms: number | null; minMs: number | null; maxMs: number | null;
-  invalid: number; unsupported: string | null; eligibleForTiming: boolean;
+  invalid: number; unsupported: string | null; coverageKind: CoverageKind | null; eligibleForTiming: boolean;
 }
 export interface CaseSummary { name: string; suite: string; engines: Record<string, CellSummary> }
 export interface BenchmarkReceipt {
@@ -84,6 +85,8 @@ export interface BenchmarkReceipt {
   git: { head: string | null; status: string | null };
   sourceConfig: { files: { file: string; sha256: string; language: string; cases: string[] }[];
     comments: Record<string, { prefix: string; suffix: string }> };
+  coverage: { total: number; commonTimingCases: string[];
+    targets: { name: string; validated: number; policyRejected: number; unsupported: number; invalid: number }[] };
   counts: { executions: number; invalid: number; unsupported: number; expectedErrors: number };
   config: Record<string, unknown>; engines: EngineMetadata[]; cases: CaseSummary[];
   rows: BenchmarkRow[]; implementationHashes: Record<string, string | null>;

@@ -7,8 +7,8 @@ The bundled implementations replay deterministic sources against **real executor
 No implementation is selected by default. A generic `kind:"tool"` target uses the explicitly configured client and exact tool name. Its external effects and transport behavior are adapter-defined; the harness does not infer that an arbitrary client is offline or has zero model costs. `bench.config.example.json` is only a dependency-free local protocol demo.
 
 Optional adapters/controls:
-- Pi `@earendil-works/pi-coding-agent@1.0.0`: direct internal `executeCodemode`, fresh QuickJS sandbox, minimal fixture context. This is a version-specific internal API, not a stable public SDK claim.
-- `@opencode/codemode@2.1.0` with `effect@4.0.1`: fresh CodeMode configuration and interpreter each call. Schema wrapping, parse/tree-walk and execution are timed. This is the runtime package, **not the full OpenCode agent**.
+- Pi `@earendil-works/pi-coding-agent@1.10.0`: direct internal `executeCodemode`, fresh QuickJS sandbox, minimal fixture context. This is a version-specific internal API, not a stable public SDK claim.
+- `@opencode/codemode@2.6.1` with `effect@4.1.0`: fresh CodeMode configuration and interpreter each call. Schema wrapping, parse/tree-walk and execution are timed. This is the runtime package, **not the full OpenCode agent**.
 - Node: fresh `node:vm` context, host Node version recorded. Trusted reference control only.
 - Optional Python: new Python process per call; process startup included. One pure-compute source supported by the example.
 - Configured `pi-tool`: actual registered tool from explicit local extensions, fresh isolated SDK session each call. Default SDK is pinned Pi 1.0.0; an explicit `sdk` path can select another installed version. This is not an alias for a direct runtime. See [target configuration](TARGETS.md).

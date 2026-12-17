@@ -121,7 +121,7 @@ export async function openPiTool(target) {
   return {
     name: target.id, kind: "pi-tool", toolName: target.tool, target,
     language: target.language, capabilities: target.capabilities, version: sdkVersion,
-    extensionHashes, maxToolCalls: target.maxToolCalls,
+    extensionHashes, maxToolCalls: target.maxToolCalls, maxSourceBytes: target.maxSourceBytes,
     lifecycle: "Fresh isolated Pi AgentSession per invocation; actual registered tool and nested Pi pipeline; no live model",
     clock: "Root tool_execution_start to tool_execution_end; session setup, scripted model turns and session shutdown excluded",
     async execute(code, { fixture = createFixture(), timeoutMs = 10000 } = {}) {

@@ -1,10 +1,12 @@
 # Changelog
 
-## 0.1.3 - Pi 1.8.0 peer (2026-12-03)
+## 0.1.3 - Runtime dependency updates (unreleased)
 
 ### Changed
 
-- Pin the optional Pi peer and the locked development dependency to exact `@earendil-works/pi-coding-agent@1.8.0`. That release depends on `cross-spawn@7.1.2` and `minimatch@11.0.9`. Pi 1.7.0 and earlier 1.x releases still depend on `cross-spawn@7.0.6`.
+- Refresh the string and source-size probes, enable class and deep JSON probes for the direct runtime, and distinguish declared budget exclusions from missing capabilities in coverage reports. Keep prior public measurements unchanged.
+- Update the optional peers and development pins to Pi 1.10.0, `@opencode/codemode` 2.6.1 and its matching `effect` 4.1.0. Existing public measurements retain their original versions.
+- The earlier candidate pinned `@earendil-works/pi-coding-agent@1.8.0`. That release depends on `cross-spawn@7.1.2` and `minimatch@11.0.9`. Pi 1.7.0 and earlier 1.x releases still depend on `cross-spawn@7.0.6`.
 - This version is not on npm yet. Install it from this source checkout or from a tarball built with `npm pack`. The published `0.1.2` release still requires exact Pi 1.5.0; installing that registry release with Pi 1.8.0 fails with `ERESOLVE`.
 
 ## 0.1.2 - Pi installation and inline ESM fixes (2026-11-08)

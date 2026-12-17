@@ -24,7 +24,7 @@ try {
     spec = pkg.name + "@" + version;
   } else {
     const packed = await run("npm", ["pack", "--json", "--pack-destination=" + dir], root);
-    spec = join(dir, JSON.parse(packed.stdout)[0].filename);
+    spec = join(dir, Object.values(JSON.parse(packed.stdout))[0].filename);
   }
   const origin = version ? "registry " + spec : "local tarball";
   let installed;
@@ -42,7 +42,7 @@ try {
       assert.equal(installed.version, version ?? pkg.version);
       const piPin = installed.peerDependencies["@earendil-works/pi-coding-agent"];
       if (version === "0.1.2") assert.equal(piPin, "1.5.0");
-      else if (version === undefined) assert.equal(piPin, "1.8.0");
+      else if (version === undefined) assert.equal(piPin, "1.10.0");
       await writeFile(join(app, "consumer.mts"), `
 import { runBenchmark } from ${JSON.stringify(pkg.name)};
 import type { BenchmarkReceipt, CoverageReport, ToolClient } from ${JSON.stringify(pkg.name)};
@@ -58,7 +58,7 @@ void [result, client];
       passed++;
     }
     for (const engine of peers ? ["opencode", "pi"] : ["node", "opencode", "pi"]) {
-      const args = ["--no-install", "codemode-bench", "--engines=" + engine, "--sets=smoke", "--samples=1", "--warmup=0"];
+      const args = ["--loglevel=error", "--no-install", "codemode-bench", "--engines=" + engine, "--sets=smoke", "--samples=1", "--warmup=0"];
       if (peers || engine === "node") {
         await run("npx", args, app);
         const receipt = JSON.parse(await readFile(join(app, "results", "latest.json"), "utf8"));

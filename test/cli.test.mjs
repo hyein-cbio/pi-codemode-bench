@@ -35,11 +35,17 @@ test("CLI lists, exports and writes auditable receipts without overwriting",asyn
 test("strict coverage fails after recording unsupported cells; expected errors have no speed stats",async()=>{
   const dir=await mkdtemp(join(tmpdir(),"codemode-coverage-"));
   try {
+    const config=join(dir,"limited.json");
+    await writeFile(config, JSON.stringify({version:1, targets:[{kind:"tool",tool:"run_script",
+      adapter:join(process.cwd(),"examples/node-tool-client.mjs"), capabilities:["tools"], maxSourceBytes:8192}]}));
     const out=join(dir,"unsupported.json");
-    await assert.rejects(run(["--cases=class-method","--engines=opencode","--strict-coverage","--out="+out]));
+    await assert.rejects(run(["--cases=class-method,read-reduce,source-32768","--warmup=0","--samples=1","--config="+config,"--strict-coverage","--out="+out]));
     const receipt=JSON.parse(await readFile(out,"utf8"));
-    assert.equal(receipt.counts.unsupported,1);
-    assert.equal(receipt.counts.executions,0);
+    assert.equal(receipt.counts.unsupported,2);
+    assert.equal(receipt.counts.executions,2);
+    assert.deepEqual(receipt.coverage.commonTimingCases, ["read-reduce"]);
+    assert.deepEqual(receipt.coverage.targets[0], {name:"run_script",validated:1,policyRejected:1,unsupported:1,invalid:0});
+    assert.match(await readFile(out+".md","utf8"), /policy-rejected: source-byte-budget:32768>8192/);
     const errorOut=join(dir,"error.json");
     await run(["--cases=explicit-error","--engines=node","--warmup=0","--samples=1","--out="+errorOut]);
     const probe=JSON.parse(await readFile(errorOut,"utf8"));

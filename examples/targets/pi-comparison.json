@@ -15,10 +15,12 @@
         "../../../pi-opencode-mode/index.js"
       ],
       "capabilities": [
-        "tools"
+        "tools",
+        "deep-json"
       ],
       "resultFormat": "json-text",
-      "maxToolCalls": 64
+      "maxToolCalls": 64,
+      "maxSourceBytes": 8192
     }
   ]
 }

@@ -14,7 +14,8 @@ test("the real npm tarball executes the full demo without dependencies or a lock
   const dir = await mkdtemp(join(tmpdir(), "codemode-package-"));
   try {
     const packed = await exec("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination=" + dir], { cwd: root, timeout: 30000 });
-    const [pkg] = JSON.parse(packed.stdout);
+    // npm 12 keys pack results by package name; older versions return an array.
+    const [pkg] = Object.values(JSON.parse(packed.stdout));
     const paths = pkg.files.map(f => f.path);
     assert.ok(paths.includes("benchmarks/results/pi-comparison.json"));
     assert.ok(paths.includes("benchmarks/results/pi-comparison.release.json"));

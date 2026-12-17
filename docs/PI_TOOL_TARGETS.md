@@ -7,9 +7,9 @@ This is one optional host binding of the [implementation-neutral target contract
 ## Installation
 
 The published 0.1.2 release supports `@earendil-works/pi-coding-agent@1.5.0`.
-The unpublished 0.1.3 source candidate supports `@earendil-works/pi-coding-agent@1.8.0`.
+The unpublished 0.1.3 source candidate supports `@earendil-works/pi-coding-agent@1.10.0`.
 Install the matching optional peer alongside the benchmark package; no consumer
-overrides are required. Installing published 0.1.2 with Pi 1.8.0 fails with
+overrides are required. Installing published 0.1.2 with Pi 1.10.0 fails with
 `ERESOLVE`. The adapter uses plain JSON schemas for fixture tools rather than
 the `Type` export removed from newer `pi-ai` versions. Historical published
 measurements remain tied to Pi 1.0.4 and their original benchmark revision.
@@ -36,7 +36,7 @@ before installing `@earendil-works/pi-coding-agent@1.0.4`:
 ```
 
 Do not carry these legacy overrides into a 0.1.2 installation with Pi 1.5.0
-or a 0.1.3 installation with Pi 1.8.0.
+or a 0.1.3 installation with Pi 1.10.0.
 
 ## Config schema (version 1)
 
@@ -50,12 +50,13 @@ or a 0.1.3 installation with Pi 1.8.0.
       "tool": "codemode_o",
       "extensions": ["../pi-opencode-mode/index.js"],
       "language": "javascript",
-      "capabilities": ["tools"],
+      "capabilities": ["tools", "deep-json"],
       "inputKey": "code",
       "input": {},
       "resultFormat": "json-text",
       "sourceOptions": false,
-      "maxToolCalls": 64
+      "maxToolCalls": 64,
+      "maxSourceBytes": 8192
     }
   ]
 }
@@ -67,13 +68,14 @@ or a 0.1.3 installation with Pi 1.8.0.
 | `kind` | Use `pi-tool` explicitly. Legacy configs without `kind`/`adapter` still infer this variant. |
 | `tool` | Exact registered tool name to dispatch, e.g. `codemode_o`. No fallback. |
 | `extensions` | Explicit local extension entry files or package directories. `builtin:codemode` is the only special built-in token. At least one is required. |
-| `sdk` | Optional local Pi SDK package directory (containing `package.json` and `dist/index.js`). Defaults to the installed optional Pi SDK (pinned to **1.5.0** by published 0.1.2 and **1.8.0** by the unpublished 0.1.3 candidate), not the globally installed Pi CLI. |
+| `sdk` | Optional local Pi SDK package directory (containing `package.json` and `dist/index.js`). Defaults to the installed optional Pi SDK (pinned to **1.5.0** by published 0.1.2 and **1.10.0** by the unpublished 0.1.3 candidate), not the globally installed Pi CLI. |
 | `language` | Case source key, default `javascript`. |
 | `capabilities` | Declared eligibility, default `["tools"]`. Include `classes`, `deep-json`, `per-call-deadline` only when supported. |
 | `inputKey` | Property receiving source code, default `code`. |
 | `input` | Additional fixed JSON arguments. Must not contain `inputKey`. |
 | `resultFormat` | `json-text` (default), `pi-codemode`, or `structured`. |
 | `sourceOptions` | Prepend Pi's `// @options: {"timeout_ms":N}` line. Default false; requires JavaScript. Only use for a tool supporting this convention. |
+| `maxSourceBytes` | Optional UTF-8 budget for the benchmark source, before adapter-specific wrapping. Fresh mode reserves a 16-digit nonce plus the comment wrapper. This does not override runtime limits. |
 | `maxToolCalls` | Optional declared product quota; cases with a larger required plan are unsupported, not truncated or rerun. This does **not** override runtime limits. |
 
 For `tool:"codemode"` with `builtin:codemode`, defaults specialize to the Pi result format, source options, and supported capabilities. No other tool name gets special dispatch logic.
@@ -122,9 +124,9 @@ Config bytes and resolved extension entry files participate in before/after drif
 
 ## pi-opencode-mode eligibility
 
-The inspected local extension uses fresh OpenCode runtimes, a 30s product interruption timeout, 64 tool calls and a 65,536-byte final-output cap. The example declares only the supported capabilities and call budget; it does not mutate those limits.
+The inspected local extension uses fresh OpenCode runtimes, a 30s product interruption timeout, 64 tool calls and a 65,536-byte final-output cap. The example declares only the supported capabilities, source budget and call budget; it does not mutate those limits.
 
-For all 76 cases, the optional configured built-in `codemode` is eligible for 76 and the optional configured `codemode_o` for 71. The five unsupported extension cells are class syntax, depth-40 JSON, two 128-call cases and the per-call deadline control. Failures of other eligible cases remain invalid outcomes rather than being converted to skips.
+For all 76 cases, the optional configured built-in `codemode` is eligible for 76 and the optional configured `codemode_o` for 71. With extension revision `60351a4` and CodeMode 2.6.1, depth-40 JSON is supported. Three cells exceed declared policy limits (two 128-call plans and the 32 KiB source); two lack declared capabilities (classes and per-call deadlines). Direct CodeMode is a separate target and supports all five probes. Failures of other eligible cases remain invalid outcomes rather than being converted to skips.
 
 ## Tests
 

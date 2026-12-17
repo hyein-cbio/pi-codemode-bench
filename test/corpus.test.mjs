@@ -66,6 +66,19 @@ test("capabilities and source language are explicit; fresh source preserves the 
   assert.ok(sourceFor(compute,meta,"fresh",1).endsWith(compute.code));
   assert.notEqual(sourceFor(compute,meta,"fresh",1),sourceFor(compute,meta,"fresh",2));
 });
+test("source sizes and declared byte budgets include UTF-8 and fresh comments", () => {
+  const meta = { language: "javascript", capabilities: [], maxSourceBytes: 4096 };
+  for (const item of buildCases().filter(c => c.suite === "source")) {
+    assert.equal(Buffer.byteLength(item.code), item.axes.targetBytes);
+    assert.ok(item.code.split("\n").length <= 100);
+    if (item.name === "source-4096") {
+      assert.equal(eligibility(item, meta), null);
+      assert.match(eligibility(item, meta, "fresh"), /^source-byte-budget:/);
+      const unicode = { ...item, sources: { javascript: "é".repeat(2049) } };
+      assert.equal(eligibility(unicode, meta), "source-byte-budget:4098>4096");
+    }
+  }
+});
 test("schedule balances engines, retains warmups and gates any phase failure",async()=>{
   const item=buildCases()[0], order=[];
   const engines=["a","b"].map(name=>({metadata:{name,language:"javascript",capabilities:[]},

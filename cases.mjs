@@ -28,6 +28,6 @@ export const cases = [
     name: "string-length-1000",
     kind: "string-build",
     expected: 1000,
-    code: "let text = \"\"\nfor (let i = 0; i < 1000; i++) text += \"a\"\nreturn text.length\n",
+    code: "let str = \"\"\nfor (let i = 0; i < 1000; i++) str += \"a\"\nreturn str.length\n",
   },
 ];

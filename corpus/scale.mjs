@@ -26,8 +26,13 @@ export function sourceCases() {
   return [128, 4096, 32768].map(bytes => {
     // Executed declarations, not just padding comments. Oracle is a closed-form sum.
     const count = Math.floor(bytes / 24);
-    const code = Array.from({ length: count }, (_, i) => "const v" + i + " = " + i + ";").join("\n") +
-      "\nreturn " + Array.from({ length: count }, (_, i) => "v" + i).join("+") + ";";
+    // Keep line count and expression depth from dominating the size probe.
+    const declarations = Array.from({ length: count }, (_, i) => "const v" + i + " = " + i + ";");
+    const groups = [];
+    for (let i = 0; i < count; i += 32) {
+      groups.push("(" + declarations.slice(i, i + 32).map((_, j) => "v" + (i + j)).join("+") + ")");
+    }
+    const code = (declarations.join(" ") + "\nreturn " + groups.join("+") + ";").padEnd(bytes);
     return define({ name: "source-" + bytes, suite: "source", kind: "parse-compile-size", code,
       expected: count * (count - 1) / 2, axes: { targetBytes: bytes, declarations: count }, tags: ["source-size"] });
   });

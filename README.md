@@ -35,8 +35,10 @@ inline ESM fix and its Pi 1.0.4 binding needs
 Built-in engines use optional peer dependencies installed in your project:
 
 ```sh
-# --engines=opencode, for either 0.1.2 or 0.1.3
+# --engines=opencode with published 0.1.2
 npm install @opencode/codemode@2.1.0 effect@4.0.1
+# Instead, for the 0.1.3 source candidate:
+# npm install @opencode/codemode@2.6.1 effect@4.1.0
 # --engines=node needs no additional packages
 ```
 
@@ -47,27 +49,29 @@ npm install @earendil-works/pi-coding-agent@1.5.0
 
 Pi 1.5.0 pins its companion packages to compatible exact versions, so the
 published 0.1.2 release needs **no consumer `overrides`**. Do not install Pi
-1.8.0 beside that registry release: its optional peer is exact 1.5.0, and npm
+1.10.0 beside that registry release: its optional peer is exact 1.5.0, and npm
 rejects the pair with `ERESOLVE`. These peers remain optional.
 
 The unpublished 0.1.3 candidate, installed from source or from
-`pi-codemode-bench-0.1.3.tgz`, pairs with Pi 1.8.0 instead:
+`pi-codemode-bench-0.1.3.tgz`, pairs with Pi 1.10.0 instead:
 
 ```sh
-npm install @earendil-works/pi-coding-agent@1.8.0
+npm install @earendil-works/pi-coding-agent@1.10.0
 ```
 
-Pi 1.8.0 likewise needs no consumer overrides. Pi 1.7.0 and earlier 1.x
+Pi 1.10.0 likewise needs no consumer overrides. Pi 1.7.0 and earlier 1.x
 releases still depend on `cross-spawn@7.0.6`.
 
 From a source checkout, `npm run test:pack` packs this 0.1.3 candidate and
-installs the peers declared by that tarball, including Pi 1.8.0. It checks
+installs the peers declared by that tarball, including Pi 1.10.0. It checks
 consumer types, the Node engine, optional engines installed without overrides,
 inline ESM API calls, and missing-peer diagnostics. `npm run test:pack -- 0.1.1`
 checks the historical registry release with its legacy overrides.
 `npm run test:pack -- 0.1.2` checks the published release and installs the Pi
 1.5.0 peer declared by that release. The script reads peer pins from the
-package it installed, so it does not pair registry 0.1.2 with Pi 1.8.0.
+package it installed, so it does not pair registry 0.1.2 with Pi 1.10.0.
+
+For a direct comparison using the source pins, run `node bench.mjs --engines=pi,opencode --sets=smoke` after `npm ci`. The `bench:example` script instead loads a sibling extension with its own CodeMode dependency; check that version separately.
 
 ### Option A: run from source
 
@@ -292,7 +296,7 @@ The five unsupported `codemode_o` cells remain visible: two 128-call cases excee
 [All 76 cases](benchmarks/results/pi-comparison.release.json.md) · [Public JSON with every timing sample and source hashes](benchmarks/results/pi-comparison.release.json)
 <!-- comparison:end -->
 
-For the exact release baseline, use benchmark source commit `484627b84d81873d487a116f20fd08da0f761439` and sibling extension revision `53b9dd937ad53cd3558b086ab21e812780524d5a` in clean checkouts with their locked dependencies installed. At that source revision the config uses Pi SDK 1.0.4, not the globally installed Pi CLI. The published 0.1.2 release uses Pi 1.5.0 and must not be treated as reproducing those historical timings. The unpublished 0.1.3 candidate uses Pi 1.8.0. Newer extension revisions have different routing policies and are not interchangeable with this snapshot.
+For the exact release baseline, use benchmark source commit `484627b84d81873d487a116f20fd08da0f761439` and sibling extension revision `53b9dd937ad53cd3558b086ab21e812780524d5a` in clean checkouts with their locked dependencies installed. At that source revision the config uses Pi SDK 1.0.4, not the globally installed Pi CLI. The published 0.1.2 release uses Pi 1.5.0 and must not be treated as reproducing those historical timings. The unpublished 0.1.3 candidate uses Pi 1.10.0. Newer extension revisions have different routing policies and are not interchangeable with this snapshot.
 
 ```sh
 # In separate trusted checkouts; do not reset a dirty working tree.
@@ -353,6 +357,8 @@ Every run writes a receipt, a readable report, and a streaming sample journal:
 
 - Validate complete values, call arguments/counts/statuses, dependencies, and specified concurrency.
 - Preserve failures from every phase; any failure makes the cell ineligible for performance comparison.
+- Use `coverage.commonTimingCases` for comparisons across all targets. The Markdown report separates declared policy limits from missing capabilities. Both remain in `counts.unsupported` for strict coverage; unexpected failures still count as invalid.
+- The current corpus uses a local `str` binding in `string-length-1000` and exact UTF-8 byte sizes with grouped sums in the three source probes. Do not treat those four timings as identical workloads to the historical snapshot.
 - Median/p95 use valid warm successes only. Expected errors and unsupported cases are not speed wins.
 - `cold` means the first invocation of that case, **not process-cold**.
 - Retain raw samples, source/fixture/config hashes, target versions, and timing boundaries.

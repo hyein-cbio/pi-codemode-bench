@@ -11,7 +11,7 @@ export function openCodeMode() {
   for (const name of ["@opencode/codemode", "effect"]) packageRoot(name, "opencode", ["@opencode/codemode", "effect"]);
   let modules;
   return {
-    name: "codemode_o", language: "javascript", capabilities: ["tools", "per-call-deadline"],
+    name: "codemode_o", language: "javascript", capabilities: ["tools", "classes", "deep-json", "per-call-deadline"],
     lifecycle: "Fresh CodeMode configuration and interpreter per invocation; parse, tool schemas and execution included",
     async execute(code, { fixture = createFixture(), timeoutMs = 10000 } = {}) {
       modules ??= Promise.all([import("@opencode/codemode"), import("effect")]);

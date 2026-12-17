@@ -24,8 +24,8 @@ test("all eligible cases run on real Pi, OpenCode and Node executors", {timeout:
       }
     } finally {await engine.close();}
   }
-  assert.equal(executed,226);
-  assert.equal(skipped,2);
+  assert.equal(executed,228);
+  assert.equal(skipped,0);
 });
 test("changed seeds have the same independent output and call gates", {timeout:30000}, async()=>{
   const engine=new Engine({engine:"node"});
