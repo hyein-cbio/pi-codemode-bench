@@ -60,11 +60,11 @@ def make_image(modal, staging):
         f"https://nodejs.org/dist/v{NODE_VERSION}/{archive} -o /tmp/node.tar.xz"
         f" && echo '{NODE_SHA256}  /tmp/node.tar.xz' | sha256sum --check -"
         " && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1"
-        " && rm /tmp/node.tar.xz"
+        " && rm /tmp/node.tar.xz && node --version"
     )
     return (
         modal.Image.from_registry("ubuntu:24.04", add_python="3.11")
-        .apt_install("git", "curl", "ca-certificates", "xz-utils")
+        .apt_install("git", "curl", "ca-certificates", "xz-utils", "libatomic1")
         .run_commands(install_node)
         .env({"CI": "true"})
         .workdir(WORKSPACE)

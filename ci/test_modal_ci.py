@@ -147,6 +147,8 @@ class DispatcherTests(unittest.TestCase):
         modal.Image.from_registry.assert_called_once_with("ubuntu:24.04", add_python="3.11")
         image.env.assert_called_once_with({"CI": "true"})
         commands = [call.args[0] for call in image.run_commands.call_args_list]
+        self.assertIn("libatomic1", image.apt_install.call_args.args)
+        self.assertIn("node --version", commands[0])
         self.assertIn(ci.NODE_SHA256, commands[0])
         self.assertIn("sha256sum --check", commands[0])
         self.assertEqual(commands[1], "npm ci --ignore-scripts")
