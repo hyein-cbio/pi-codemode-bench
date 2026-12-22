@@ -8,13 +8,13 @@ In the consumer project:
 
 ```sh
 npm install pi-codemode-bench@0.1.2
-# Published 0.1.2 optional Pi binding. Pi 1.10.0 does not resolve with this release:
+# Published 0.1.2 optional Pi binding. Pi 1.11.0 does not resolve with this release:
 # npm install @earendil-works/pi-coding-agent@1.5.0
 # Or create a tarball from the source checkout with npm pack --ignore-scripts,
 # then install its actual path in the consumer project:
 # npm install /path/to/pi-codemode-bench-0.2.0.tgz
 # Unpublished 0.2.0 optional Pi binding, no consumer overrides needed:
-# npm install @earendil-works/pi-coding-agent@1.10.0
+# npm install @earendil-works/pi-coding-agent@1.11.0
 npx --no-install codemode-bench --config=./targets.json --sets=all --check
 npx --no-install codemode-bench --config=./targets.json --sets=short
 ```

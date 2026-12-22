@@ -53,27 +53,27 @@ npm install @earendil-works/pi-coding-agent@1.5.0
 
 Pi 1.5.0 pins its companion packages to compatible exact versions, so the
 published 0.1.2 release needs **no consumer `overrides`**. Do not install Pi
-1.10.0 beside that registry release: its optional peer is exact 1.5.0, and npm
+1.11.0 beside that registry release: its optional peer is exact 1.5.0, and npm
 rejects the pair with `ERESOLVE`. These peers remain optional.
 
 The unpublished 0.2.0 candidate, installed from source or from
-`pi-codemode-bench-0.2.0.tgz`, pairs with Pi 1.10.0 instead:
+`pi-codemode-bench-0.2.0.tgz`, pairs with Pi 1.11.0 instead:
 
 ```sh
-npm install @earendil-works/pi-coding-agent@1.10.0
+npm install @earendil-works/pi-coding-agent@1.11.0
 ```
 
-Pi 1.10.0 likewise needs no consumer overrides. Pi 1.7.0 and earlier 1.x
+Pi 1.11.0 likewise needs no consumer overrides. Pi 1.7.0 and earlier 1.x
 releases still depend on `cross-spawn@7.0.6`.
 
 From a source checkout, `npm run test:pack` packs this 0.2.0 candidate and
-installs the peers declared by that tarball, including Pi 1.10.0. It checks
+installs the peers declared by that tarball, including Pi 1.11.0. It checks
 consumer types, the Node engine, optional engines installed without overrides,
 inline ESM API calls, and missing-peer diagnostics. `npm run test:pack -- 0.1.1`
 checks the historical registry release with its legacy overrides.
 `npm run test:pack -- 0.1.2` checks the published release and installs the Pi
 1.5.0 peer declared by that release. The script reads peer pins from the
-package it installed, so it does not pair registry 0.1.2 with Pi 1.10.0.
+package it installed, so it does not pair registry 0.1.2 with Pi 1.11.0.
 
 For a direct comparison using the source pins, run `node bench.mjs --engines=pi,opencode --sets=smoke` after `npm ci`. The `bench:example` script instead loads a sibling extension with its own CodeMode dependency; check that version separately.
 

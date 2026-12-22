@@ -105,7 +105,7 @@ test("release metadata identifies the repository and CI never uploads raw receip
   }
   const changelog = await readFile(new URL("CHANGELOG.md", root), "utf8");
   assert.ok(changelog.includes(`## ${pkg.version} - `));
-  const piVersion = "1.10.0";
+  const piVersion = "1.11.0";
   for (const [name, pin] of Object.entries({ "@opencode/codemode": "2.6.1", effect: "4.1.0" })) {
     assert.equal(pkg.peerDependencies[name], pin);
     assert.equal(pkg.devDependencies[name], pin);

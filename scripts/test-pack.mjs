@@ -42,7 +42,7 @@ try {
       assert.equal(installed.version, version ?? pkg.version);
       const piPin = installed.peerDependencies["@earendil-works/pi-coding-agent"];
       if (version === "0.1.2") assert.equal(piPin, "1.5.0");
-      else if (version === undefined) assert.equal(piPin, "1.10.0");
+      else if (version === undefined) assert.equal(piPin, "1.11.0");
       await writeFile(join(app, "consumer.mts"), `
 import { runBenchmark } from ${JSON.stringify(pkg.name)};
 import type { BenchmarkReceipt, CoverageReport, ToolClient } from ${JSON.stringify(pkg.name)};

@@ -74,7 +74,7 @@
     "test:core": "node --test test/corpus.test.mjs test/fixtures.test.mjs test/generic-tool.test.mjs"
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.11.0",
     "@opencode/codemode": "2.6.1",
     "effect": "4.1.0"
   },
@@ -90,7 +90,7 @@
     }
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.11.0",
     "@opencode/codemode": "2.6.1",
     "effect": "4.1.0"
   }
